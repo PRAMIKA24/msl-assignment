@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html ng-app="calcApp">
+<head>
+<meta charset="UTF-8">
+<title>AngularJS Arithmetic Operations</title>
+
+<!-- AngularJS CDN -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1d2b64, #f8cdda);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:8px 12px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    background:#1d2b64;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#f8cdda;
+    color:black;
+}
+
+.result{
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body ng-controller="CalcController">
+
+<div class="container">
+    <h2>Arithmetic Calculator</h2>
+
+    <input type="number" ng-model="num1" placeholder="Enter First Number">
+    <input type="number" ng-model="num2" placeholder="Enter Second Number">
+
+    <div>
+        <button ng-click="add()">Add</button>
+        <button ng-click="sub()">Subtract</button>
+        <button ng-click="mul()">Multiply</button>
+        <button ng-click="div()">Divide</button>
+    </div>
+
+    <div class="result">
+        Result: {{result}}
+    </div>
+
+    <div class="result">
+        RootScope Result: {{$root.globalResult}}
+    </div>
+</div>
+
+<script>
+var app = angular.module("calcApp", []);
+
+app.controller("CalcController", function($scope, $rootScope){
+
+    $scope.add = function(){
+        $scope.result = Number($scope.num1) + Number($scope.num2);
+        $rootScope.globalResult = $scope.result;
+    };
+
+    $scope.sub = function(){
+        $scope.result = $scope.num1 - $scope.num2;
+        $rootScope.globalResult = $scope.result;
+    };
+
+    $scope.mul = function(){
+        $scope.result = $scope.num1 * $scope.num2;
+        $rootScope.globalResult = $scope.result;
+    };
+
+    $scope.div = function(){
+        $scope.result = $scope.num1 / $scope.num2;
+        $rootScope.globalResult = $scope.result;
+    };
+
+});
+</script>
+
+</body>
+</html>
